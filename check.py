@@ -48,10 +48,10 @@ def check(p):
     if r.status_code != 200:
         return "error", f"HTTP {r.status_code}"
     html = r.text.lower()
-    if len(html) < 2000 or "just a moment" in html or "captcha" in html:
-        return "error", "blocked"
     if any(phrase in html for phrase in p["out"]):
         return "out", ""
+    if len(html) < 2000 or "just a moment" in html or "cf-challenge" in html:
+        return "error", f"blocked (len {len(html)})"
     return "in", ""
 
 
