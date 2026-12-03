@@ -27,10 +27,24 @@ PRODUCTS = [
         "out": ["out of stock", "notification when this product is back in stock"],
     },
     {
+        "name": "CAT MOB @ Capitol Armory",
+        "url": "https://www.capitolarmory.com/cat-mob-mobster-9mm-pcc-suppressor.html",
+        "out": ["out of stock", "notification when this product is back in stock"],
+    },
+    {
         "name": "CAT SC-B1 @ Down Range",
         "url": "https://downrangemn.com/product/cat-sc-b1-street-crack/",
         "out": ["out of stock"],
     },
+]
+
+# Price-drop alerts: gun.deals compares prices across many stores (searched by UPC barcode).
+# You get an alert when the cheapest IN-STOCK price is below your target.
+DEALS = [
+    {"name": "BOE IncoLite 9M", "upc": "766897411014", "target": 650},
+    {"name": "CAT SC-B1", "upc": "850059086346", "target": 1190},
+    {"name": "CAT MOB Ti HUB", "upc": "850059086155", "target": 980},
+    {"name": "CAT MOB Ti QD", "upc": "850059086162", "target": 980},
 ]
 
 HEADERS = {
@@ -53,6 +67,30 @@ def check(p):
     if len(html) < 2000 or "just a moment" in html or "cf-challenge" in html:
         return "error", f"blocked (len {len(html)})"
     return "in", ""
+
+
+def gun_deals_offers(upc):
+    """Return list of (store, price, link) for IN-STOCK offers on gun.deals, or None if unreadable."""
+    import html as h
+    import re
+    try:
+        r = requests.get(f"https://gun.deals/search/apachesolr_search/{upc}", headers=HEADERS, timeout=30)
+    except Exception:
+        return None
+    if r.status_code != 200 or "price-compare" not in r.text:
+        return None
+    offers = []
+    for row in re.findall(r"<tr\s[^>]*data-price=.*?</tr>", r.text, flags=re.S):
+        tag = row[: row.find(">")]
+        if "is-oos" in tag:
+            continue
+        price = re.search(r'data-price="([\d.]+)"', tag)
+        store = re.search(r'data-ga-event-label="([^"]+)"', row)
+        link = re.search(r'href="(https://gun\.deals/merchant-deals/[^"]+)"', row)
+        if price and float(price.group(1)) > 0:
+            offers.append((h.unescape(store.group(1)) if store else "a store", float(price.group(1)),
+                           link.group(1) if link else f"https://gun.deals/search/apachesolr_search/{upc}"))
+    return sorted(offers, key=lambda o: o[1])
 
 
 def notify(title, message, url=None, priority="high"):
@@ -78,6 +116,29 @@ def main():
             notify("IN STOCK: " + p["name"], f"Tap to open: {p['url']}", url=p["url"])
         if status in ("in", "out"):
             state[p["name"]] = status
+
+    # gun.deals: any store showing it in stock, plus price-drop alerts
+    for d in DEALS:
+        offers = gun_deals_offers(d["upc"])
+        if offers is None:
+            print(f"gun.deals {d['name']}: couldn't read")
+            continue
+        print(f"gun.deals {d['name']}: {len(offers)} in stock " + ", ".join(f"{o[0]} ${o[1]:.0f}" for o in offers[:5]))
+        seen = set(state.get("gd_instock_" + d["name"], []))
+        now = set(o[0] for o in offers)
+        for store, price, link in offers:
+            if store not in seen:  # newly in stock at this store -> always tell him, whatever the price
+                deal = " (below your target!)" if price < d["target"] else ""
+                notify(f"IN STOCK: {d['name']} @ {store}", f"${price:,.2f}{deal}. Tap to open.", url=link)
+        state["gd_instock_" + d["name"]] = sorted(now)
+        if offers:
+            store, price, link = offers[0]
+            last = state.get("gd_alerted_price_" + d["name"])
+            if price < d["target"] and (last is None or price < last):
+                notify(f"PRICE DROP: {d['name']} ${price:,.2f}", f"Cheapest in stock: {store}. Your target: under ${d['target']:,}. Tap to open.", url=link)
+                state["gd_alerted_price_" + d["name"]] = price
+            elif price >= d["target"]:
+                state.pop("gd_alerted_price_" + d["name"], None)
 
     if test:
         notify("Restock bot is working", "Test alert. You'll get one like this when something restocks.", priority="default")
