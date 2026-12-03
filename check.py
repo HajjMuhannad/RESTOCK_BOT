@@ -102,7 +102,7 @@ def gun_deals_offers(upc):
 
 
 def posted_deals(query, must):
-    """Return list of (title, link, in_stock) for deal posts on gun.deals matching all words in `must`."""
+    """Return list of (title, link, live, price) for deal posts on gun.deals matching all words in `must`."""
     import html as h
     import re
     try:
@@ -113,12 +113,18 @@ def posted_deals(query, must):
     if r.status_code != 200:
         return None
     out = []
-    for tag, title in re.findall(r'(<a[^>]*product-details-tile__title__link[^>]*>)(.*?)</a>', r.text, flags=re.S):
-        href = re.search(r'href="(/product/[^"#]+)', tag)
-        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h.unescape(title))).strip()
-        if not href or not all(w in title.lower() for w in must):
+    for tile in r.text.split('<div class="tile tile--product"')[1:]:
+        tile = tile[:8000]
+        name = re.search(r'itemprop="name">(.*?)<', tile, flags=re.S)
+        href = re.search(r'href="(/product/[^"#]+)"', tile)
+        if not name or not href:
             continue
-        out.append((title, "https://gun.deals" + href.group(1), "out-of-stock" not in tag))
+        title = re.sub(r"\s+", " ", h.unescape(name.group(1))).strip()
+        if not all(w in title.lower() for w in must):
+            continue
+        price = re.search(r'itemprop="price" content="([\d.]+)"', tile)
+        live = "is-exp" not in tile and "is-oos" not in tile and "schema.org/OutOfStock" not in tile
+        out.append((title, "https://gun.deals" + href.group(1), live, float(price.group(1)) if price else None))
     return out
 
 
@@ -179,9 +185,10 @@ def main():
         seen = set(state.get(key, []))
         live = [x for x in deals if x[2]]
         print(f"deal posts {d['name']}: {len(deals)} found, {len(live)} in stock")
-        for title, link, _ in live:
+        for title, link, _, price in live:
             if link not in seen:
-                notify(f"NEW DEAL: {d['name']}", title[:200] + ". Tap to open.", url=link)
+                deal = " (below your target!)" if price and price < d["target"] else ""
+                notify(f"NEW DEAL: {d['name']}", title[:200] + deal + ". Tap to open.", url=link)
                 seen.add(link)
         state[key] = sorted(seen)[-200:]
 
