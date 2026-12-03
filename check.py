@@ -47,6 +47,14 @@ DEALS = [
     {"name": "CAT MOB Ti QD", "upc": "850059086162", "target": 980},
 ]
 
+# Posted deals on gun.deals: catches every version (Ti / Inconel 718, HUB / QD) when a deal goes up.
+# A title must contain ALL words in "must" to count.
+DEAL_SEARCHES = [
+    {"name": "CAT MOB (any version)", "query": "cat mob", "must": ["mob"], "target": 980},
+    {"name": "BOE IncoLite 9M", "query": "incolite 9m", "must": ["incolite", "9m"], "target": 650},
+    {"name": "CAT SC-B1", "query": "street crack", "must": ["street crack"], "target": 1190},
+]
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
@@ -91,6 +99,27 @@ def gun_deals_offers(upc):
             offers.append((h.unescape(store.group(1)) if store else "a store", float(price.group(1)),
                            link.group(1) if link else f"https://gun.deals/search/apachesolr_search/{upc}"))
     return sorted(offers, key=lambda o: o[1])
+
+
+def posted_deals(query, must):
+    """Return list of (title, link, in_stock) for deal posts on gun.deals matching all words in `must`."""
+    import html as h
+    import re
+    try:
+        r = requests.get("https://gun.deals/search/apachesolr_search/" + requests.utils.quote(query),
+                         headers=HEADERS, timeout=30)
+    except Exception:
+        return None
+    if r.status_code != 200:
+        return None
+    out = []
+    for tag, title in re.findall(r'(<a[^>]*product-details-tile__title__link[^>]*>)(.*?)</a>', r.text, flags=re.S):
+        href = re.search(r'href="(/product/[^"#]+)', tag)
+        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h.unescape(title))).strip()
+        if not href or not all(w in title.lower() for w in must):
+            continue
+        out.append((title, "https://gun.deals" + href.group(1), "out-of-stock" not in tag))
+    return out
 
 
 def notify(title, message, url=None, priority="high"):
@@ -139,6 +168,22 @@ def main():
                 state["gd_alerted_price_" + d["name"]] = price
             elif price >= d["target"]:
                 state.pop("gd_alerted_price_" + d["name"], None)
+
+    # gun.deals posted deals (covers every version)
+    for d in DEAL_SEARCHES:
+        deals = posted_deals(d["query"], d["must"])
+        if deals is None:
+            print(f"deal posts {d['name']}: couldn't read")
+            continue
+        key = "posted_" + d["name"]
+        seen = set(state.get(key, []))
+        live = [x for x in deals if x[2]]
+        print(f"deal posts {d['name']}: {len(deals)} found, {len(live)} in stock")
+        for title, link, _ in live:
+            if link not in seen:
+                notify(f"NEW DEAL: {d['name']}", title[:200] + ". Tap to open.", url=link)
+                seen.add(link)
+        state[key] = sorted(seen)[-200:]
 
     if test:
         notify("Restock bot is working", "Test alert. You'll get one like this when something restocks.", priority="default")
