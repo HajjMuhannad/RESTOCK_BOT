@@ -1,0 +1,37 @@
+BOE|Primary Arms|https://www.primaryarms.com/incolite-9m-9mm-inconel-modular-pistol-caliber-suppressor
+BOE|Global Ordnance|https://globalordnance.com/boe-incolite-9m-9mm-inconel-suppressor-1-2x28/
+BOE|Summit Firearms|https://summitfirearms.net/product/boe-suppression-incolite-9m-9mm-suppressor-boe-il9m/
+BOE|SW Rifleworks|https://swrifleworks.com/boe-incolite-9m/
+BOE|Shark Coast Tactical|https://sharkcoasttactical.com/product/boe-suppression-incolite-9m-modular-suppressor/
+BOE|AIM Surplus|https://aimsurplus.com/products/boe-suppression-incolite-9m-9mm-inconel-modular-suppressor
+BOE|Tombstone Tactical|https://tombstonetactical.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1.50-718-inconel-1-2x28
+BOE|Kinetic Armory|https://kineticarmoryusa.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/
+BOE|Battle Hawk Armory|https://battlehawkarmory.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1.50-718-inconel-1-2x28
+SC-B1|Healy Arms|https://healyarms.com/product/cat-street-crack-silencer-cat-sc-b1/
+SC-B1|Rainshadow Armory|https://rainshadowarmory.com/cat-sc-b1-street-crack/
+SC-B1|Schaefer Defense|https://schaeferdefense.com/shop/cat-street-crack-9mm/
+SC-B1|LTT Armory|https://lttarmory.com/shop/item/25037
+SC-B1|TAG Firearms|https://tagfirearms.com/street-crack-9mm/
+SC-B1|Dry Creek Arsenal|https://drycreekarsenal.com/products/cat_street_crack
+SC-B1|Northwest Defense|https://nwdef.com/shop/nfa/suppressors-silencers/cat-street-crack-9mm/
+SC-B1|Bauer Precision|https://www.bauer-precision.com/cat-street-crack-9mm-suppressor/
+SC-B1|Primary Arms|https://www.primaryarms.com/cat-street-crack-s-9-9mm-suppressor-1-2x28-titanium-pistol-suppressor
+SC-B1|AR15Discounts|https://ar15discounts.com/products/cat-sc-modular-ti-9mm-suppressor-including-1-2x28-booster/
+SC-B1|Ready Gunner|https://readygunner.com/cat-sc-modular-9mm-suppressor-titanium-1-2x28-piston-short-long-config/
+SC-B1|Silencer Shop|https://silencershop.com/cat-sc-b1-9mm.html
+SC-B1|POMG|https://pomg.com/product/cat-sc-b1-street-crack
+MOB|PSA 718 QD|https://palmettostatearmory.com/cat-mobster-9mm-suppressor-718-qd-black.html
+MOB|PSA 718 HUB|https://palmettostatearmory.com/cat-mobster-9mm-suppressor-718-hub-black.html
+MOB|PSA Ti HUB|https://palmettostatearmory.com/cat-mobster-9mm-suppressor-ti64-hub-black.html
+MOB|Gerbrand Defense|https://gerbranddefense.com/product/combat-application-technologies-cat-mob-36/
+MOB|Allen Arms Inconel HUB|https://allenarmstactical.com/shop/cat/silencers/rifle-silencers/mobster-inconel-hub/
+MOB|Allen Arms Inconel QD|https://allenarmstactical.com/shop/cat/silencers/rifle-silencers/mobster-inconel-qd/
+MOB|POMG Ti QD|https://pomg.com/product/cat-mob-titanium-qd
+MOB|Beaverdick Inconel QD|https://beaverdickdefense.com/product/c-a-t-mobster-inconel-qd/
+MOB|Monadnock Ti HUB|https://monadnockfirearms.com/product/cat-mob-titanium-cat-mob-ti-hub/
+MOB|Bauer Ti HUB|https://www.bauer-precision.com/specters-cat-mobster-ti-9mm-suppressor-1-375x24-hub/
+MOB|Bauer Ti QD|https://www.bauer-precision.com/specters-cat-mobster-ti-9mm-suppressor-spooky-1-16lh-qd/
+MOB|Winter Timber Ti HUB|https://wintertimberoutdoors.com/cat-mob-ti-9mm-supressor-black-w-1-2x28-hub-mount-mob-ti-hub/
+MOB|White Rhino|https://whiterhinoarms.com/product/cat-mobster-suppressor/
+MOB|Silencer Shop Ti|https://www.silencershop.com/cat-suppressors-mob-titanium.html
+MOB|Specters CAT|https://specterscat.com/product/cat-mob/
