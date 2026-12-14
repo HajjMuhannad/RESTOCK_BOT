@@ -8,34 +8,48 @@ import requests
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "moe-restock-dbb0b5d05f")
 STATE_FILE = "state.json"
 
-# Each product: if ANY of the "out" phrases is on the page, it's out of stock.
-# If the page loads fine and none of them are there, it's treated as IN STOCK.
+# How each store page is read:
+#   (default)      "out": phrases -> if any is on the page it's out of stock, otherwise in stock
+#   "mode": "ld"    the page's built-in product data (schema.org availability)
+#   "mode": "og"    the page's product:availability tag
+#   "mode": "stock" in stock only if the page shows "Stock Available: N" with N >= 1
+# Pre-order / backorder counts as "you can order now" and gets its own alert.
+BOE = "BOE IncoLite 9M"
+SC = "CAT SC-B1"
+MOB = "CAT MOB"
 PRODUCTS = [
-    {
-        "name": "BOE IncoLite 9M @ KYGUNCO",
-        "url": "https://www.kygunco.com/product/323045",
-        "out": ["get notified", "out of stock"],
-    },
-    {
-        "name": "BOE IncoLite 9M @ AR15Discounts",
-        "url": "https://ar15discounts.com/products/boe-suppression-incolite-9m-9mm-inconel-suppressor-black/",
-        "out": ['content="out of stock"', "join waitlist"],
-    },
-    {
-        "name": "CAT SC-B1 @ Capitol Armory",
-        "url": "https://www.capitolarmory.com/cat-sc-b1-modular-9mm-titanium-suppressor.html",
-        "out": ["out of stock", "notification when this product is back in stock"],
-    },
-    {
-        "name": "CAT MOB @ Capitol Armory",
-        "url": "https://www.capitolarmory.com/cat-mob-mobster-9mm-pcc-suppressor.html",
-        "out": ["out of stock", "notification when this product is back in stock"],
-    },
-    {
-        "name": "CAT SC-B1 @ Down Range",
-        "url": "https://downrangemn.com/product/cat-sc-b1-street-crack/",
-        "out": ["out of stock"],
-    },
+    # ---- BOE IncoLite 9M ----
+    {"name": f"{BOE} @ KYGUNCO", "url": "https://www.kygunco.com/product/323045", "out": ["get notified", "out of stock"]},
+    {"name": f"{BOE} @ AR15Discounts", "url": "https://ar15discounts.com/products/boe-suppression-incolite-9m-9mm-inconel-suppressor-black/", "out": ['content="out of stock"', "join waitlist"]},
+    {"name": f"{BOE} @ Primary Arms", "url": "https://www.primaryarms.com/incolite-9m-9mm-inconel-modular-pistol-caliber-suppressor", "mode": "ld"},
+    {"name": f"{BOE} @ Global Ordnance", "url": "https://globalordnance.com/boe-incolite-9m-9mm-inconel-suppressor-1-2x28/", "mode": "og"},
+    {"name": f"{BOE} @ SW Rifleworks", "url": "https://swrifleworks.com/boe-incolite-9m/", "mode": "ld"},
+    {"name": f"{BOE} @ Shark Coast Tactical", "url": "https://sharkcoasttactical.com/product/boe-suppression-incolite-9m-modular-suppressor/", "mode": "ld"},
+    {"name": f"{BOE} @ AIM Surplus", "url": "https://aimsurplus.com/products/boe-suppression-incolite-9m-9mm-inconel-modular-suppressor", "out": ["out of stock"]},
+    {"name": f"{BOE} @ Tombstone Tactical", "url": "https://tombstonetactical.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1.50-718-inconel-1-2x28", "mode": "ld"},
+    # ---- CAT SC-B1 Street Crack ----
+    {"name": f"{SC} @ Capitol Armory", "url": "https://www.capitolarmory.com/cat-sc-b1-modular-9mm-titanium-suppressor.html", "out": ["out of stock", "notification when this product is back in stock"]},
+    {"name": f"{SC} @ Down Range", "url": "https://downrangemn.com/product/cat-sc-b1-street-crack/", "out": ["out of stock"]},
+    {"name": f"{SC} @ POMG", "url": "https://pomg.com/product/cat-sc-b1-street-crack", "mode": "ld"},
+    {"name": f"{SC} @ LTT Armory", "url": "https://lttarmory.com/shop/item/25037", "mode": "ld"},
+    {"name": f"{SC} @ TAG Firearms", "url": "https://tagfirearms.com/street-crack-9mm/", "mode": "ld"},
+    {"name": f"{SC} @ Northwest Defense", "url": "https://nwdef.com/shop/nfa/suppressors-silencers/cat-street-crack-9mm/", "mode": "ld"},
+    {"name": f"{SC} @ Bauer Precision", "url": "https://www.bauer-precision.com/cat-street-crack-9mm-suppressor/", "mode": "ld"},
+    {"name": f"{SC} @ AR15Discounts", "url": "https://ar15discounts.com/products/cat-sc-modular-ti-9mm-suppressor-including-1-2x28-booster/", "mode": "ld"},
+    {"name": f"{SC} @ Ready Gunner", "url": "https://readygunner.com/cat-sc-modular-9mm-suppressor-titanium-1-2x28-piston-short-long-config/", "mode": "ld"},
+    {"name": f"{SC} @ Primary Arms", "url": "https://www.primaryarms.com/cat-street-crack-s-9-9mm-suppressor-1-2x28-titanium-pistol-suppressor", "out": ["email me when in stock"]},
+    # ---- CAT MOB (Mobster), every version ----
+    {"name": f"{MOB} @ Capitol Armory", "url": "https://www.capitolarmory.com/cat-mob-mobster-9mm-pcc-suppressor.html", "out": ["out of stock", "notification when this product is back in stock"]},
+    {"name": f"{MOB} (all versions) @ Specters CAT", "url": "https://specterscat.com/product/cat-mob/", "mode": "stock"},
+    {"name": f"{MOB} Ti QD @ POMG", "url": "https://pomg.com/product/cat-mob-titanium-qd", "mode": "ld"},
+    {"name": f"{MOB} Inconel HUB @ Allen Arms", "url": "https://allenarmstactical.com/shop/cat/silencers/rifle-silencers/mobster-inconel-hub/", "mode": "ld"},
+    {"name": f"{MOB} Inconel QD @ Allen Arms", "url": "https://allenarmstactical.com/shop/cat/silencers/rifle-silencers/mobster-inconel-qd/", "mode": "ld"},
+    {"name": f"{MOB} Inconel QD @ Beaverdick Defense", "url": "https://beaverdickdefense.com/product/c-a-t-mobster-inconel-qd/", "out": ["email me when available"]},
+    {"name": f"{MOB} Ti HUB @ Monadnock", "url": "https://monadnockfirearms.com/product/cat-mob-titanium-cat-mob-ti-hub/", "mode": "ld"},
+    {"name": f"{MOB} Ti HUB @ Bauer Precision", "url": "https://www.bauer-precision.com/specters-cat-mobster-ti-9mm-suppressor-1-375x24-hub/", "mode": "ld"},
+    {"name": f"{MOB} Ti QD @ Bauer Precision", "url": "https://www.bauer-precision.com/specters-cat-mobster-ti-9mm-suppressor-spooky-1-16lh-qd/", "mode": "ld"},
+    {"name": f"{MOB} Ti HUB @ Winter Timber", "url": "https://wintertimberoutdoors.com/cat-mob-ti-9mm-supressor-black-w-1-2x28-hub-mount-mob-ti-hub/", "mode": "og"},
+    {"name": f"{MOB} @ White Rhino Arms", "url": "https://whiterhinoarms.com/product/cat-mobster-suppressor/", "mode": "ld"},
 ]
 
 # Price-drop alerts: gun.deals compares prices across many stores (searched by UPC barcode).
@@ -63,17 +77,44 @@ HEADERS = {
 
 
 def check(p):
+    """Return (status, detail). status is in / preorder / out / error."""
+    import re
     try:
         r = requests.get(p["url"], headers=HEADERS, timeout=30)
     except Exception as e:
         return "error", str(e)[:80]
     if r.status_code != 200:
         return "error", f"HTTP {r.status_code}"
-    html = r.text.lower()
-    if any(phrase in html for phrase in p["out"]):
-        return "out", ""
+    raw = r.text
+    html = raw.lower()
     if len(html) < 2000 or "just a moment" in html or "cf-challenge" in html:
         return "error", f"blocked (len {len(html)})"
+    mode = p.get("mode", "out")
+    if mode == "ld":
+        found = set(re.findall(r"schema\.org/(InStock|OutOfStock|PreOrder|BackOrder|SoldOut|LimitedAvailability|Discontinued)", raw))
+        if not found:
+            return "error", "no product data"
+        if found & {"OutOfStock", "SoldOut", "Discontinued"}:
+            return "out", ""
+        if found & {"InStock", "LimitedAvailability"}:
+            return "in", ""
+        return "preorder", "/".join(sorted(found))
+    if mode == "og":
+        m = re.search(r'(?:product:availability|og:availability)"\s+content="([^"]+)"', raw)
+        if not m:
+            return "error", "no availability tag"
+        v = m.group(1).lower().replace(" ", "")
+        if v in ("oos", "outofstock", "soldout"):
+            return "out", ""
+        if v in ("instock", "available"):
+            return "in", ""
+        return "preorder", v
+    if mode == "stock":
+        if re.search(r"stock available:\s*([1-9]\d*)", html):
+            return "in", ""
+        return ("out", "") if "stock available" in html else ("error", "no stock count")
+    if any(phrase in html for phrase in p["out"]):
+        return "out", ""
     return "in", ""
 
 
@@ -146,10 +187,13 @@ def main():
         status, detail = check(p)
         print(f"{p['name']}: {status} {detail}")
         prev = state.get(p["name"])
-        # Alert only when it changes to in-stock, so you don't get spammed every 15 minutes.
+        # Alert only when it changes, so you don't get spammed every 15 minutes.
         if status == "in" and prev != "in":
             notify("IN STOCK: " + p["name"], f"Tap to open: {p['url']}", url=p["url"])
-        if status in ("in", "out"):
+        elif status == "preorder" and prev not in ("in", "preorder"):
+            notify("CAN ORDER (pre-order/backorder): " + p["name"],
+                   f"Not in stock yet, but you can order now to get in line. Tap to open: {p['url']}", url=p["url"])
+        if status in ("in", "out", "preorder"):
             state[p["name"]] = status
 
     # gun.deals: any store showing it in stock, plus price-drop alerts
