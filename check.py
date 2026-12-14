@@ -37,7 +37,6 @@ PRODUCTS = [
     {"name": f"{SC} @ Bauer Precision", "url": "https://www.bauer-precision.com/cat-street-crack-9mm-suppressor/", "mode": "ld"},
     {"name": f"{SC} @ AR15Discounts", "url": "https://ar15discounts.com/products/cat-sc-modular-ti-9mm-suppressor-including-1-2x28-booster/", "mode": "ld"},
     {"name": f"{SC} @ Ready Gunner", "url": "https://readygunner.com/cat-sc-modular-9mm-suppressor-titanium-1-2x28-piston-short-long-config/", "mode": "ld"},
-    {"name": f"{SC} @ Primary Arms", "url": "https://www.primaryarms.com/cat-street-crack-s-9-9mm-suppressor-1-2x28-titanium-pistol-suppressor", "out": ["email me when in stock"]},
     # ---- CAT MOB (Mobster), every version ----
     {"name": f"{MOB} @ Capitol Armory", "url": "https://www.capitolarmory.com/cat-mob-mobster-9mm-pcc-suppressor.html", "out": ["out of stock", "notification when this product is back in stock"]},
     {"name": f"{MOB} (all versions) @ Specters CAT", "url": "https://specterscat.com/product/cat-mob/", "mode": "stock"},
