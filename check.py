@@ -170,6 +170,9 @@ def posted_deals(query, must):
 
 
 def notify(title, message, url=None, priority="high"):
+    if "--dry" in sys.argv:
+        print("WOULD ALERT:", title)
+        return
     headers = {"Title": title, "Priority": priority, "Tags": "rotating_light"}
     if url:
         headers["Click"] = url
