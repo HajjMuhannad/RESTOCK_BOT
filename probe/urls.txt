@@ -1,0 +1,38 @@
+BOE|Hinterland Outfitters|https://www.hinterlandoutfitters.com/boe-suppression-boeil9m-244687.html
+BOE|Monadnock|https://monadnockfirearms.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/
+BOE|Double M Defense|https://doublemdefense.com/product/boe-incolite-9m/
+BOE|Down Range|https://downrangemn.com/product/boe-suppression-incolite-9m-9mm-suppressor/
+BOE|Black Bayou Armory|https://blackbayouarmory.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/
+BOE|City Arsenal|https://cityarsenal.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/
+BOE|Elk River Guns|https://elkriverguns.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/
+BOE|SC Elite Firearms|https://scelitefirearms.com/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/
+BOE|County Armory|https://www.countyarmory.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/
+BOE|Alexanders|https://alexandersstore.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/
+BOE|Midwest Gun Works|https://www.midwestgunworks.com/page/mgwi/prod/boe-il9m
+BOE|BOE (maker)|https://boe-suppression.com/incolite-9m/
+BOE|Summit Firearms|https://summitfirearms.net/product/boe-suppression-incolite-9m-9mm-suppressor-boe-il9m/
+SC|Gerbrand Defense|https://gerbranddefense.com/product/combat-application-technologies-cat-sc-b1-street-crack-9mm/
+SC|Shark Coast Tactical|https://sharkcoasttactical.com/product/specters-cat-street-crack-9mm-suppressor/
+SC|Swamp Yankee Arms|https://www.swampyankeearms.com/cat-sc-b1-street-crack-modular-9mm-silencer/
+SC|Kombat Solutions|https://shop.kombatsolutions.com/product/cat-sc-b1-street-crack-2-piece-modular-1-2x28-piston
+SC|Field Caliber|https://www.fieldcaliber.com/product/cat-street-crack-9mm-suppressor/
+SC|Rainshadow Armory|https://rainshadowarmory.com/cat-sc-b1-street-crack/
+SC|GA Firing Line|https://shop.gafiringline.com/c-a-t/cat-street-crack-9mm-w-1-2x28-piston-62130
+SC|Specters CAT|https://specterscat.com/product/cat-sc/
+SC|Specters CAT 2|https://specterscat.com/product/street-crack/
+MOB|Ventura Munitions Ti HUB|https://www.venturamunitions.com/specter-cat-mob-titanium-9mm-blk-suppressor/
+MOB|Kombat Solutions 718 HUB|https://www.kombatsolutions.com/product/cat-mob-hub-718-inconel-9mm-36-cal-suppressor-black
+MOB|Team Room Ti QD|https://tmroom.com/cat-mob-ti-1x16lh-qd/
+MOB|GBA Guns Ti HUB|https://www.gbaguns.com/cat-mob-hub-ti-9mm-black/
+MOB|GBA Guns Ti QD|https://www.gbaguns.com/cat-mob-qd-ti-9mm-black/
+MOB|Beaverdick Ti QD|https://beaverdickdefense.com/product/c-a-t-mobster-ti-qd/
+MOB|Beaverdick Ti HUB|https://beaverdickdefense.com/product/c-a-t-mobster-ti-hub/
+MOB|Beaverdick 718 HUB|https://beaverdickdefense.com/product/c-a-t-mobster-inconel-hub/
+MOB|POMG Ti HUB|https://pomg.com/product/cat-mob-titanium-hub
+MOB|POMG 718 HUB|https://pomg.com/product/cat-mob-inconel-hub
+MOB|POMG 718 QD|https://pomg.com/product/cat-mob-inconel-qd
+MOB|Monadnock Ti QD|https://monadnockfirearms.com/product/cat-mob-titanium-cat-mob-ti-qd/
+MOB|Allen Arms Ti HUB|https://allenarmstactical.com/shop/cat/silencers/rifle-silencers/mobster-titanium-hub/
+MOB|Allen Arms Ti QD|https://allenarmstactical.com/shop/cat/silencers/rifle-silencers/mobster-titanium-qd/
+MOB|Modern Warriors list|https://modernwarriors.com/product-listings?product_category_code=SUPPRESSORS
+MOB|Battle Hawk CAT list|https://battlehawkarmory.com/product-search-results?product_manufacturer_id=12019
