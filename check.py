@@ -27,6 +27,13 @@ PRODUCTS = [
     {"name": f"{BOE} @ Shark Coast Tactical", "url": "https://sharkcoasttactical.com/product/boe-suppression-incolite-9m-modular-suppressor/", "mode": "ld"},
     {"name": f"{BOE} @ AIM Surplus", "url": "https://aimsurplus.com/products/boe-suppression-incolite-9m-9mm-inconel-modular-suppressor", "out": ["out of stock"]},
     {"name": f"{BOE} @ Tombstone Tactical", "url": "https://tombstonetactical.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1.50-718-inconel-1-2x28", "mode": "ld"},
+    {"name": f"{BOE} @ Monadnock", "url": "https://monadnockfirearms.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/", "mode": "ld"},
+    {"name": f"{BOE} @ Double M Defense", "url": "https://doublemdefense.com/product/boe-incolite-9m/", "mode": "ld"},
+    {"name": f"{BOE} @ Down Range", "url": "https://downrangemn.com/product/boe-suppression-incolite-9m-9mm-suppressor/", "out": ["out of stock"]},
+    {"name": f"{BOE} @ City Arsenal", "url": "https://cityarsenal.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/", "mode": "ld"},
+    {"name": f"{BOE} @ Elk River Guns", "url": "https://elkriverguns.com/product/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/", "mode": "ld"},
+    {"name": f"{BOE} @ SC Elite Firearms", "url": "https://scelitefirearms.com/boe-suppression-boe-il9m-incolite-9-9mmluger-1-50-718-inconel-1-2x28/", "mode": "ld"},
+    {"name": f"{BOE} @ BOE Suppression (maker)", "url": "https://boe-suppression.com/incolite-9m/", "mode": "ld"},
     # ---- CAT SC-B1 Street Crack ----
     {"name": f"{SC} @ Capitol Armory", "url": "https://www.capitolarmory.com/cat-sc-b1-modular-9mm-titanium-suppressor.html", "out": ["out of stock", "notification when this product is back in stock"]},
     {"name": f"{SC} @ Down Range", "url": "https://downrangemn.com/product/cat-sc-b1-street-crack/", "out": ["out of stock"]},
@@ -37,6 +44,10 @@ PRODUCTS = [
     {"name": f"{SC} @ Bauer Precision", "url": "https://www.bauer-precision.com/cat-street-crack-9mm-suppressor/", "mode": "ld"},
     {"name": f"{SC} @ AR15Discounts", "url": "https://ar15discounts.com/products/cat-sc-modular-ti-9mm-suppressor-including-1-2x28-booster/", "mode": "ld"},
     {"name": f"{SC} @ Ready Gunner", "url": "https://readygunner.com/cat-sc-modular-9mm-suppressor-titanium-1-2x28-piston-short-long-config/", "mode": "ld"},
+    {"name": f"{SC} @ Shark Coast Tactical", "url": "https://sharkcoasttactical.com/product/specters-cat-street-crack-9mm-suppressor/", "mode": "ld"},
+    {"name": f"{SC} @ Swamp Yankee Arms", "url": "https://www.swampyankeearms.com/cat-sc-b1-street-crack-modular-9mm-silencer/", "mode": "og"},
+    {"name": f"{SC} @ Kombat Solutions", "url": "https://shop.kombatsolutions.com/product/cat-sc-b1-street-crack-2-piece-modular-1-2x28-piston", "out": ["out of stock"]},
+    {"name": f"{SC} @ Specters CAT (maker)", "url": "https://specterscat.com/product/cat-sc/", "mode": "stock"},
     # ---- CAT MOB (Mobster), every version ----
     {"name": f"{MOB} @ Capitol Armory", "url": "https://www.capitolarmory.com/cat-mob-mobster-9mm-pcc-suppressor.html", "out": ["out of stock", "notification when this product is back in stock"]},
     {"name": f"{MOB} (all versions) @ Specters CAT", "url": "https://specterscat.com/product/cat-mob/", "mode": "stock"},
@@ -49,6 +60,12 @@ PRODUCTS = [
     {"name": f"{MOB} Ti QD @ Bauer Precision", "url": "https://www.bauer-precision.com/specters-cat-mobster-ti-9mm-suppressor-spooky-1-16lh-qd/", "mode": "ld"},
     {"name": f"{MOB} Ti HUB @ Winter Timber", "url": "https://wintertimberoutdoors.com/cat-mob-ti-9mm-supressor-black-w-1-2x28-hub-mount-mob-ti-hub/", "mode": "og"},
     {"name": f"{MOB} @ White Rhino Arms", "url": "https://whiterhinoarms.com/product/cat-mobster-suppressor/", "mode": "ld"},
+    {"name": f"{MOB} Ti HUB @ Ventura Munitions", "url": "https://www.venturamunitions.com/specter-cat-mob-titanium-9mm-blk-suppressor/", "mode": "ld"},
+    {"name": f"{MOB} Inconel HUB @ Kombat Solutions", "url": "https://www.kombatsolutions.com/product/cat-mob-hub-718-inconel-9mm-36-cal-suppressor-black", "out": ["out of stock"]},
+    {"name": f"{MOB} Ti HUB @ Gas & Brass Armory", "url": "https://www.gbaguns.com/product/cat-mob-hub-ti-9mm-black/", "mode": "ld"},
+    {"name": f"{MOB} Ti QD @ Beaverdick Defense", "url": "https://beaverdickdefense.com/product/c-a-t-mobster-ti-qd/", "out": ["email me when available"]},
+    {"name": f"{MOB} Ti HUB @ Beaverdick Defense", "url": "https://beaverdickdefense.com/product/c-a-t-mobster-ti-hub/", "out": ["email me when available"]},
+    {"name": f"{MOB} Inconel HUB @ Beaverdick Defense", "url": "https://beaverdickdefense.com/product/c-a-t-mobster-inconel-hub/", "out": ["email me when available"]},
 ]
 
 # Price-drop alerts: gun.deals compares prices across many stores (searched by UPC barcode).
