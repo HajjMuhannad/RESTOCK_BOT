@@ -48,6 +48,9 @@ PRODUCTS = [
     {"name": f"{SC} @ Swamp Yankee Arms", "url": "https://www.swampyankeearms.com/cat-sc-b1-street-crack-modular-9mm-silencer/", "mode": "og"},
     {"name": f"{SC} @ Kombat Solutions", "url": "https://shop.kombatsolutions.com/product/cat-sc-b1-street-crack-2-piece-modular-1-2x28-piston", "out": ["out of stock"]},
     {"name": f"{SC} @ Specters CAT (maker)", "url": "https://specterscat.com/product/cat-sc/", "mode": "stock"},
+    # ---- Geissele Super Duty MOD1 11.5" Black (08-561B): only alert if in stock AND under max_price ----
+    {"name": "Geissele SD MOD1 11.5 Blk @ Proven Outfitters", "url": "https://www.provenoutfitters.com/geissele/super-duty-mod1-pistol-11-5-5-56mm-black-3293", "out": ["notify me when this item is back in stock"], "max_price": 2000},
+    {"name": "Geissele SD MOD1 11.5 Blk @ Classic Firearms", "url": "https://www.classicfirearms.com/geissele-automatics-super-duty-mod-1-pistol", "mode": "og", "max_price": 2000},
     # ---- CAT MOB (Mobster), every version ----
     {"name": f"{MOB} @ Capitol Armory", "url": "https://www.capitolarmory.com/cat-mob-mobster-9mm-pcc-suppressor.html", "out": ["out of stock", "notification when this product is back in stock"]},
     {"name": f"{MOB} (all versions) @ Specters CAT", "url": "https://specterscat.com/product/cat-mob/", "mode": "stock"},
@@ -75,6 +78,8 @@ DEALS = [
     {"name": "CAT SC-B1", "upc": "850059086346", "target": 1190},
     {"name": "CAT MOB Ti HUB", "upc": "850059086155", "target": 980},
     {"name": "CAT MOB Ti QD", "upc": "850059086162", "target": 980},
+    # Price-gated: only alerts when an in-stock offer is UNDER the target
+    {"name": "Geissele Super Duty MOD1 11.5 Black", "upc": "810081134514", "target": 2000, "only_below": True},
 ]
 
 # Posted deals on gun.deals: catches every version (Ti / Inconel 718, HUB / QD) when a deal goes up.
@@ -83,6 +88,7 @@ DEAL_SEARCHES = [
     {"name": "CAT MOB (any version)", "query": "cat mob", "must": ["mob"], "target": 980},
     {"name": "BOE IncoLite 9M", "query": "incolite 9m", "must": ["incolite", "9m"], "target": 650},
     {"name": "CAT SC-B1", "query": "street crack", "must": ["street crack"], "target": 1190},
+    {"name": "Geissele Super Duty MOD1 11.5 Black", "query": "geissele super duty mod1 pistol", "must": ["super duty", "11.5"], "target": 2000, "only_below": True},
 ]
 
 HEADERS = {
@@ -90,6 +96,21 @@ HEADERS = {
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
     "Accept-Language": "en-US,en;q=0.9",
 }
+
+
+def page_price(raw):
+    """Best guess at the main product price on a store page, or None."""
+    import re
+    for pat in (r'itemprop="price"\s+content="\$?([\d,]+(?:\.\d+)?)"',
+                r'(?:product:price:amount|og:price:amount)"\s+content="([\d,.]+)"',
+                r'"price"\s*:\s*"?([\d]+(?:\.\d+)?)'):
+        m = re.search(pat, raw)
+        if m:
+            try:
+                return float(m.group(1).replace(",", ""))
+            except ValueError:
+                pass
+    return None
 
 
 def check(p):
@@ -102,6 +123,7 @@ def check(p):
     if r.status_code != 200:
         return "error", f"HTTP {r.status_code}"
     raw = r.text
+    p["_price"] = page_price(raw)
     html = raw.lower()
     if len(html) < 2000 or "just a moment" in html or "cf-challenge" in html:
         return "error", f"blocked (len {len(html)})"
@@ -206,6 +228,17 @@ def main():
         status, detail = check(p)
         print(f"{p['name']}: {status} {detail}")
         prev = state.get(p["name"])
+        if "max_price" in p:
+            price = p.get("_price")
+            print(f"   price: {price}")
+            ok = status == "in" and price is not None and price < p["max_price"]
+            key = "under_" + p["name"]
+            if ok and not state.get(key):
+                notify(f"UNDER ${p['max_price']:,}: {p['name']}", f"In stock at ${price:,.2f}. Tap to open.", url=p["url"])
+            state[key] = ok
+            if status in ("in", "out", "preorder"):
+                state[p["name"]] = status
+            continue
         # Alert only when it changes, so you don't get spammed every 15 minutes.
         if status == "in" and prev != "in":
             notify("IN STOCK: " + p["name"], f"Tap to open: {p['url']}", url=p["url"])
@@ -225,7 +258,7 @@ def main():
         seen = set(state.get("gd_instock_" + d["name"], []))
         now = set(o[0] for o in offers)
         for store, price, link in offers:
-            if store not in seen:  # newly in stock at this store -> always tell him, whatever the price
+            if store not in seen and not d.get("only_below"):  # newly in stock -> tell him, whatever the price
                 deal = " (below your target!)" if price < d["target"] else ""
                 notify(f"IN STOCK: {d['name']} @ {store}", f"${price:,.2f}{deal}. Tap to open.", url=link)
         state["gd_instock_" + d["name"]] = sorted(now)
@@ -249,6 +282,8 @@ def main():
         live = [x for x in deals if x[2]]
         print(f"deal posts {d['name']}: {len(deals)} found, {len(live)} in stock")
         for title, link, _, price in live:
+            if d.get("only_below") and not (price and price < d["target"]):
+                continue
             if link not in seen:
                 deal = " (below your target!)" if price and price < d["target"] else ""
                 notify(f"NEW DEAL: {d['name']}", title[:200] + deal + ". Tap to open.", url=link)
