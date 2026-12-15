@@ -4,7 +4,9 @@
   "CAT SC-B1 @ Down Range": "out",
   "CAT SC-B1 @ Capitol Armory": "out",
   "CAT MOB @ Capitol Armory": "out",
-  "gd_instock_BOE IncoLite 9M": [],
+  "gd_instock_BOE IncoLite 9M": [
+    "Guns.com"
+  ],
   "gd_instock_CAT SC-B1": [],
   "gd_instock_CAT MOB Ti HUB": [],
   "gd_instock_CAT MOB Ti QD": [],
