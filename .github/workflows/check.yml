@@ -48,6 +48,7 @@ jobs:
           while [ "$(date +%s)" -lt "$end" ]; do
             now=$(TZ=America/Chicago date +%H%M)
             if [ "$now" -lt 0530 ]; then echo "Quiet hours ($now Central) - stopping"; break; fi
+            git pull -q --rebase origin main || true   # pick up any list changes made since this run started
             python check.py || true
             save
             sleep 900
