@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Check every 15 minutes (5:30 AM to midnight Central)
+      - name: Check every few minutes (5:30 AM to midnight Central)
         run: |
           git config user.name "restock-bot"
           git config user.email "restock-bot@users.noreply.github.com"
@@ -51,5 +51,5 @@ jobs:
             git pull -q --rebase origin main || true   # pick up any list changes made since this run started
             python check.py || true
             save
-            sleep 900
+            sleep "$(cat interval_seconds.txt 2>/dev/null || echo 300)"
           done
