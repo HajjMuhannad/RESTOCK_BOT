@@ -26,7 +26,7 @@
   "CAT SC-B1 @ AR15Discounts": "out",
   "CAT SC-B1 @ Ready Gunner": "out",
   "CAT SC-B1 @ Primary Arms": "out",
-  "CAT MOB (all versions) @ Specters CAT": "out",
+  "CAT MOB (all versions) @ Specters CAT": "in",
   "CAT MOB Ti QD @ POMG": "out",
   "CAT MOB Inconel QD @ Beaverdick Defense": "out",
   "CAT MOB Ti HUB @ Monadnock": "out",
@@ -63,5 +63,6 @@
     "Guns.com",
     "Scopelist"
   ],
-  "posted_Geissele Super Duty MOD1 11.5 Black": []
+  "posted_Geissele Super Duty MOD1 11.5 Black": [],
+  "alerted_at_CAT MOB (all versions) @ Specters CAT": 1797884075.3583906
 }
