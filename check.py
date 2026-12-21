@@ -1,5 +1,6 @@
 """Restock checker: no AI, runs free on GitHub Actions, alerts your phone via ntfy."""
 import json
+import time
 import os
 import sys
 
@@ -239,12 +240,17 @@ def main():
             if status in ("in", "out", "preorder"):
                 state[p["name"]] = status
             continue
-        # Alert only when it changes, so you don't get spammed every 15 minutes.
-        if status == "in" and prev != "in":
+        # Alert only when it changes, and at most once every 3 hours per item,
+        # so a store page that flickers in/out can't spam you.
+        cool_key = "alerted_at_" + p["name"]
+        cooled = time.time() - state.get(cool_key, 0) > 3 * 3600
+        if status == "in" and prev != "in" and cooled:
             notify("IN STOCK: " + p["name"], f"Tap to open: {p['url']}", url=p["url"])
-        elif status == "preorder" and prev not in ("in", "preorder"):
+            state[cool_key] = time.time()
+        elif status == "preorder" and prev not in ("in", "preorder") and cooled:
             notify("CAN ORDER (pre-order/backorder): " + p["name"],
                    f"Not in stock yet, but you can order now to get in line. Tap to open: {p['url']}", url=p["url"])
+            state[cool_key] = time.time()
         if status in ("in", "out", "preorder"):
             state[p["name"]] = status
 
