@@ -22,7 +22,7 @@
   "CAT SC-B1 @ Northwest Defense": "preorder",
   "CAT SC-B1 @ Bauer Precision": "out",
   "CAT SC-B1 @ AR15Discounts": "out",
-  "CAT SC-B1 @ Ready Gunner": "out",
+  "CAT SC-B1 @ Ready Gunner": "in",
   "CAT SC-B1 @ Primary Arms": "out",
   "CAT MOB (all versions) @ Specters CAT": "out",
   "CAT MOB Ti QD @ POMG": "out",
@@ -62,5 +62,6 @@
     "Modern Warriors"
   ],
   "posted_Geissele Super Duty MOD1 11.5 Black": [],
-  "alerted_at_CAT MOB (all versions) @ Specters CAT": 1797884075.3583906
+  "alerted_at_CAT MOB (all versions) @ Specters CAT": 1797884075.3583906,
+  "alerted_at_CAT SC-B1 @ Ready Gunner": 1797974127.1361938
 }
