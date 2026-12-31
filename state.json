@@ -14,7 +14,7 @@
   "BOE IncoLite 9M @ Primary Arms": "out",
   "BOE IncoLite 9M @ Global Ordnance": "out",
   "BOE IncoLite 9M @ SW Rifleworks": "preorder",
-  "BOE IncoLite 9M @ Shark Coast Tactical": "out",
+  "BOE IncoLite 9M @ Shark Coast Tactical": "in",
   "BOE IncoLite 9M @ AIM Surplus": "out",
   "BOE IncoLite 9M @ Tombstone Tactical": "out",
   "CAT SC-B1 @ POMG": "out",
@@ -63,5 +63,6 @@
   ],
   "posted_Geissele Super Duty MOD1 11.5 Black": [],
   "alerted_at_CAT MOB (all versions) @ Specters CAT": 1797884075.3583906,
-  "alerted_at_CAT SC-B1 @ Ready Gunner": 1797974127.1361938
+  "alerted_at_CAT SC-B1 @ Ready Gunner": 1797974127.1361938,
+  "alerted_at_BOE IncoLite 9M @ Shark Coast Tactical": 1798738687.9072037
 }
