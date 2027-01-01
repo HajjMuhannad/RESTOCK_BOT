@@ -70,7 +70,7 @@ PRODUCTS = [
     {"name": f"{MOB} Ti QD @ Beaverdick Defense", "url": "https://beaverdickdefense.com/product/c-a-t-mobster-ti-qd/", "out": ["email me when available"]},
     {"name": f"{MOB} Ti HUB @ Beaverdick Defense", "url": "https://beaverdickdefense.com/product/c-a-t-mobster-ti-hub/", "out": ["email me when available"]},
     {"name": f"{MOB} Inconel HUB @ Beaverdick Defense", "url": "https://beaverdickdefense.com/product/c-a-t-mobster-inconel-hub/", "out": ["email me when available"]},
-    {"name": f"{MOB} Ti HUB @ Primary Arms", "url": "https://www.primaryarms.com/cat-mob-9mm-titanium-hub-suppressor", "mode": "ld"},
+    {"name": f"{MOB} Ti HUB @ Primary Arms", "url": "https://www.primaryarms.com/cat-mob-9mm-titanium-hub-suppressor", "out": ["email me when in stock", "out of stock"]},
     {"name": f"{MOB} Ti HUB @ Blackstone Shooting", "url": "https://blackstoneshooting.com/cat-mob-hub-ti-9mm-direct-thread-black-850059086155/", "mode": "ld"},
 ]
 
