@@ -10,4 +10,4 @@ jobs:
       - run: pip install -q requests && python3 probe/probe.py
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add probe/results.json; git commit -qm "probe results"; git pull -q --rebase origin main; git push -q
+          git add probe/wa; git commit -qm "probe results"; git pull -q --rebase origin main; git push -q
