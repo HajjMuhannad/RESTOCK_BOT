@@ -51,7 +51,7 @@
   "CAT MOB Ti HUB @ Gas & Brass Armory": "out",
   "CAT MOB Ti QD @ Beaverdick Defense": "out",
   "CAT MOB Ti HUB @ Beaverdick Defense": "out",
-  "CAT MOB Inconel HUB @ Beaverdick Defense": "out",
+  "CAT MOB Inconel HUB @ Beaverdick Defense": "in",
   "under_Geissele SD MOD1 11.5 Blk @ Proven Outfitters": false,
   "Geissele SD MOD1 11.5 Blk @ Proven Outfitters": "out",
   "under_Geissele SD MOD1 11.5 Blk @ Classic Firearms": false,
@@ -66,5 +66,6 @@
   "alerted_at_CAT SC-B1 @ Ready Gunner": 1797974127.1361938,
   "alerted_at_BOE IncoLite 9M @ Shark Coast Tactical": 1798738687.9072037,
   "CAT MOB Ti HUB @ Primary Arms": "out",
-  "CAT MOB Ti HUB @ Blackstone Shooting": "out"
+  "CAT MOB Ti HUB @ Blackstone Shooting": "out",
+  "alerted_at_CAT MOB Inconel HUB @ Beaverdick Defense": 1798840875.4567885
 }
